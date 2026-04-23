@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SecureWave - Advanced DDoS Protection Command Center">
+<title>SecureWave | Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+        <path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="#EE7C53" stroke-width="1.5" fill="rgba(238,124,83,0.12)"/>
+        <circle cx="20" cy="20" r="5" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M20 9 C28 14 28 26 20 31 C12 26 12 14 20 9" stroke="#A3492F" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div>
+        <div class="logo-name">SecureWave</div>
+        <div class="logo-ver">v2.4.1 · Enterprise</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-label">NAVIGATION</div>
+  <nav>
+    <a class="nav-item active" data-page="dashboard" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" data-page="threats" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Threat Center
+      <span class="badge">12</span>
+    </a>
+    <a class="nav-item" data-page="mitigation" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      Mitigation
+    </a>
+    <a class="nav-item" data-page="analytics" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </a>
+    <a class="nav-item" data-page="logs" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      IP Logs
+      <span class="badge danger">3</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="health-pill">
+      <span class="dot green"></span>
+      All Systems Nominal
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1 id="page-title">Command Center</h1>
+      <span class="breadcrumb" id="breadcrumb">Dashboard · Overview</span>
+    </div>
+    <div class="header-right">
+      <div class="live-pill">
+        <span class="dot pulse-green"></span>
+        Live · <span id="header-time"></span>
+      </div>
+      <button class="panic-btn" id="panic-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        PANIC DEFENSE
+      </button>
+      <div class="avatar">JD</div>
+    </div>
+  </header>
+
+  <!-- PANIC BANNER (hidden by default) -->
+  <div class="panic-banner" id="panic-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+    MAXIMUM PROTECTION ACTIVE — All traffic being filtered · Rate limiting enforced · Challenge mode ON
+  </div>
+
+  <!-- ===== DASHBOARD PAGE ===== -->
+  <div class="page active" id="page-dashboard">
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card glass anim-in" style="--delay:0s">
+        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="stat-body">
+          <div class="stat-label">Attacks Blocked</div>
+          <div class="stat-value" id="cnt-attacks">0</div>
+          <div class="stat-delta up">↑ 23% this hour</div>
+        </div>
+        <canvas class="sparkline" id="sp1" width="80" height="36"></canvas>
+      </div>
+
+      <div class="stat-card glass anim-in" style="--delay:.08s">
+        <div class="stat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="stat-body">
+          <div class="stat-label">Peak RPS</div>
+          <div class="stat-value" id="cnt-rps">0</div>
+          <div class="stat-delta up">↑ 1.4M req/s burst</div>
+        </div>
+        <canvas class="sparkline" id="sp2" width="80" height="36"></canvas>
+      </div>
+
+      <div class="stat-card glass anim-in" style="--delay:.16s">
+        <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="stat-body">
+          <div class="stat-label">Avg Latency</div>
+          <div class="stat-value"><span id="cnt-lat">0</span><span class="stat-unit">ms</span></div>
+          <div class="stat-delta down">↓ 4ms improved</div>
+        </div>
+        <canvas class="sparkline" id="sp3" width="80" height="36"></canvas>
+      </div>
+
+      <div class="stat-card glass anim-in" style="--delay:.24s">
+        <div class="stat-icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="stat-body">
+          <div class="stat-label">Active Threats</div>
+          <div class="stat-value" id="cnt-threats">0</div>
+          <div class="stat-delta neutral">● Monitoring 14 nodes</div>
+        </div>
+        <canvas class="sparkline" id="sp4" width="80" height="36"></canvas>
+      </div>
+    </div>
+
+    <!-- Middle Row: Orb full-width -->
+    <div class="mid-row" style="grid-template-columns:1fr">
+
+      <!-- System Status Orb -->
+      <div class="glass orb-card anim-in" style="--delay:.32s">
+        <div class="card-header">
+          <span class="card-title">System Health</span>
+          <span class="status-tag green" id="orb-label">PROTECTED</span>
+        </div>
+        <div class="orb-wrap">
+          <div class="orb" id="system-orb">
+            <div class="orb-inner"></div>
+            <div class="orb-ring r1"></div>
+            <div class="orb-ring r2"></div>
+            <div class="orb-ring r3"></div>
+            <div class="orb-text" id="orb-text">SECURE</div>
+          </div>
+        </div>
+        <div class="orb-stats">
+          <div class="orb-stat"><span class="mono" id="uptime-val">99.98%</span><br><span class="dim">Uptime</span></div>
+          <div class="orb-stat"><span class="mono" id="filter-val">847ms</span><br><span class="dim">Filter Time</span></div>
+          <div class="orb-stat"><span class="mono" id="nodes-val">14/14</span><br><span class="dim">Nodes Up</span></div>
+          <div class="orb-stat"><span class="mono" id="mitmode-val">AUTO</span><br><span class="dim">Mitigation</span></div>
+          <div class="orb-stat"><span class="mono" id="throughput-val">2.4 Gbps</span><br><span class="dim">Throughput</span></div>
+          <div class="orb-stat"><span class="mono" id="rules-val">1,284</span><br><span class="dim">Active Rules</span></div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- IP Log Table -->
+    <div class="glass log-card anim-in" style="--delay:.56s">
+      <div class="card-header">
+        <span class="card-title">Blocked IP Log</span>
+        <input class="search-input" id="ip-search" placeholder="🔍  Search IP, country, type..." type="text">
+      </div>
+      <div class="table-wrap">
+        <table id="ip-table">
+          <thead>
+            <tr>
+              <th>IP Address</th>
+              <th>Country</th>
+              <th>Attack Type</th>
+              <th>RPS</th>
+              <th>First Seen</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /page-dashboard -->
+
+  <!-- ===== THREATS PAGE ===== -->
+  <div class="page" id="page-threats">
+    <div class="threats-grid">
+
+      <!-- Active Threat Feed -->
+      <div class="glass mit-card anim-in" style="--delay:0s; grid-column:1/-1">
+        <div class="card-header">
+          <span class="card-title">Active Threat Feed</span>
+          <span class="status-tag red blink">● 12 ACTIVE</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Threat ID</th><th>Origin IP</th><th>Country</th><th>Vector</th><th>Severity</th><th>RPS</th><th>Duration</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:#e879f9">#THR-9021</td><td class="ip-addr">185.220.101.34</td><td>🇷🇺 Russia</td><td><span class="tag red">SYN Flood</span></td><td><span class="tag red">CRITICAL</span></td><td class="mono">284,291</td><td>14m 22s</td><td><button class="btn-bl">Block</button></td></tr>
+              <tr><td class="mono" style="color:#e879f9">#THR-9020</td><td class="ip-addr">103.55.198.22</td><td>🇨🇳 China</td><td><span class="tag red">HTTP Flood</span></td><td><span class="tag red">CRITICAL</span></td><td class="mono">1,024,884</td><td>22m 08s</td><td><button class="btn-bl">Block</button></td></tr>
+              <tr><td class="mono" style="color:#e879f9">#THR-9019</td><td class="ip-addr">45.92.160.14</td><td>🇧🇷 Brazil</td><td><span class="tag yellow">UDP Flood</span></td><td><span class="tag yellow">HIGH</span></td><td class="mono">88,124</td><td>7m 45s</td><td><button class="btn-bl">Block</button></td></tr>
+              <tr><td class="mono" style="color:#e879f9">#THR-9018</td><td class="ip-addr">62.171.167.82</td><td>🇩🇪 Germany</td><td><span class="tag yellow">Slowloris</span></td><td><span class="tag yellow">MEDIUM</span></td><td class="mono">12,004</td><td>31m 10s</td><td><button class="btn-bl">Block</button></td></tr>
+              <tr><td class="mono" style="color:#e879f9">#THR-9017</td><td class="ip-addr">194.165.16.11</td><td>🇮🇷 Iran</td><td><span class="tag red">ICMP Flood</span></td><td><span class="tag red">CRITICAL</span></td><td class="mono">391,000</td><td>48m 55s</td><td><button class="btn-bl">Block</button></td></tr>
+              <tr><td class="mono" style="color:#e879f9">#THR-9016</td><td class="ip-addr">89.248.165.42</td><td>🇳🇱 Netherlands</td><td><span class="tag yellow">NTP Amp.</span></td><td><span class="tag yellow">HIGH</span></td><td class="mono">204,100</td><td>1h 2m</td><td><button class="btn-bl">Block</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attack Type Breakdown -->
+      <div class="glass mit-card anim-in" style="--delay:.1s">
+        <div class="card-header"><span class="card-title">Attack Type Breakdown</span></div>
+        <div class="breakdown-list" id="breakdown-list">
+          <div class="bk-row"><span>SYN Flood</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:82%;background:linear-gradient(90deg,#EE7C53,#A3492F)"></div></div><span class="mono" style="color:#EE7C53">82%</span></div>
+          <div class="bk-row"><span>HTTP Flood</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:65%;background:linear-gradient(90deg,#c44030,#A3492F)"></div></div><span class="mono" style="color:#c44030">65%</span></div>
+          <div class="bk-row"><span>UDP Flood</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:48%;background:linear-gradient(90deg,#f0a882,#EE7C53)"></div></div><span class="mono" style="color:#f0a882">48%</span></div>
+          <div class="bk-row"><span>ICMP Flood</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:34%;background:linear-gradient(90deg,#A3492F,#EE7C53)"></div></div><span class="mono" style="color:#A3492F">34%</span></div>
+          <div class="bk-row"><span>DNS Amp.</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:21%;background:linear-gradient(90deg,#6aaf7a,#EE7C53)"></div></div><span class="mono" style="color:#6aaf7a">21%</span></div>
+          <div class="bk-row"><span>Slowloris</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:12%;background:linear-gradient(90deg,#FFFFFF,#f0a882)"></div></div><span class="mono" style="color:#FFFFFF">12%</span></div>
+        </div>
+      </div>
+
+      <!-- Top Attack Countries -->
+      <div class="glass mit-card anim-in" style="--delay:.2s">
+        <div class="card-header"><span class="card-title">Top Attack Origins</span></div>
+        <div class="breakdown-list">
+          <div class="bk-row"><span>🇨🇳 China</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:74%;background:linear-gradient(90deg,#EE7C53,#A3492F)"></div></div><span class="mono" style="color:#EE7C53">1.04M</span></div>
+          <div class="bk-row"><span>🇷🇺 Russia</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:58%;background:linear-gradient(90deg,#c44030,#A3492F)"></div></div><span class="mono" style="color:#c44030">441K</span></div>
+          <div class="bk-row"><span>🇮🇷 Iran</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:41%;background:linear-gradient(90deg,#f0a882,#EE7C53)"></div></div><span class="mono" style="color:#f0a882">192K</span></div>
+          <div class="bk-row"><span>🇧🇷 Brazil</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:28%;background:linear-gradient(90deg,#A3492F,#EE7C53)"></div></div><span class="mono" style="color:#A3492F">84K</span></div>
+          <div class="bk-row"><span>🇳🇱 Netherlands</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:18%;background:linear-gradient(90deg,#6aaf7a,#EE7C53)"></div></div><span class="mono" style="color:#6aaf7a">64K</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-threats -->
+
+  <!-- ===== ANALYTICS PAGE ===== -->
+  <div class="page" id="page-analytics">
+    <div class="analytics-grid">
+
+      <!-- KPI Row -->
+      <div class="glass mit-card anim-in" style="--delay:0s">
+        <div class="card-header"><span class="card-title">Total Requests (24h)</span></div>
+        <div style="padding:16px 20px">
+          <div style="font-size:36px;font-weight:800;font-family:'JetBrains Mono',monospace;background:linear-gradient(135deg,#e879f9,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">4.82B</div>
+          <div class="stat-delta up" style="margin-top:6px">↑ 12.4% vs yesterday</div>
+          <canvas id="an-spark1" width="100%" height="48" style="margin-top:12px;width:100%"></canvas>
+        </div>
+      </div>
+
+      <div class="glass mit-card anim-in" style="--delay:.08s">
+        <div class="card-header"><span class="card-title">Bandwidth Processed</span></div>
+        <div style="padding:16px 20px">
+          <div style="font-size:36px;font-weight:800;font-family:'JetBrains Mono',monospace;background:linear-gradient(135deg,#fb923c,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">18.4 TB</div>
+          <div class="stat-delta up" style="margin-top:6px">↑ 8.1% vs yesterday</div>
+          <canvas id="an-spark2" width="100%" height="48" style="margin-top:12px;width:100%"></canvas>
+        </div>
+      </div>
+
+      <div class="glass mit-card anim-in" style="--delay:.16s">
+        <div class="card-header"><span class="card-title">Threats Neutralised</span></div>
+        <div style="padding:16px 20px">
+          <div style="font-size:36px;font-weight:800;font-family:'JetBrains Mono',monospace;background:linear-gradient(135deg,#4ade80,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">24,871</div>
+          <div class="stat-delta up" style="margin-top:6px">↑ 23% this hour</div>
+          <canvas id="an-spark3" width="100%" height="48" style="margin-top:12px;width:100%"></canvas>
+        </div>
+      </div>
+
+      <div class="glass mit-card anim-in" style="--delay:.24s">
+        <div class="card-header"><span class="card-title">Clean Pass-through</span></div>
+        <div style="padding:16px 20px">
+          <div style="font-size:36px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#4ade80">99.97%</div>
+          <div class="stat-delta down" style="margin-top:6px">↓ 0.01% false positive rate</div>
+          <canvas id="an-spark4" width="100%" height="48" style="margin-top:12px;width:100%"></canvas>
+        </div>
+      </div>
+
+      <!-- Hourly Traffic Chart -->
+      <div class="glass mit-card anim-in" style="--delay:.32s; grid-column:1/-1">
+        <div class="card-header">
+          <span class="card-title">Hourly Traffic Overview (Last 24 Hours)</span>
+          <div class="legend"><span class="leg" style="color:#e879f9">● Total Requests</span><span class="leg" style="color:#f43f5e">● Blocked</span></div>
+        </div>
+        <div style="padding:8px 20px 20px">
+          <canvas id="an-hourly" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- Response Codes -->
+      <div class="glass mit-card anim-in" style="--delay:.4s">
+        <div class="card-header"><span class="card-title">Response Code Distribution</span></div>
+        <div class="breakdown-list" style="padding:8px 20px 16px">
+          <div class="bk-row"><span class="mono">2xx OK</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:88%;background:linear-gradient(90deg,#6aaf7a,#EE7C53)"></div></div><span class="mono" style="color:#6aaf7a">88%</span></div>
+          <div class="bk-row"><span class="mono">4xx Client</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:9%;background:linear-gradient(90deg,#f0a882,#A3492F)"></div></div><span class="mono" style="color:#f0a882">9%</span></div>
+          <div class="bk-row"><span class="mono">5xx Server</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:2%;background:linear-gradient(90deg,#c44030,#A3492F)"></div></div><span class="mono" style="color:#c44030">2%</span></div>
+          <div class="bk-row"><span class="mono">Blocked</span><div class="bk-bar-wrap"><div class="bk-bar" style="width:1%;background:linear-gradient(90deg,#EE7C53,#A3492F)"></div></div><span class="mono" style="color:#EE7C53">1%</span></div>
+        </div>
+      </div>
+
+      <!-- Top Endpoints -->
+      <div class="glass mit-card anim-in" style="--delay:.5s">
+        <div class="card-header"><span class="card-title">Most Targeted Endpoints</span></div>
+        <div class="table-wrap" style="padding:0 20px 16px">
+          <table>
+            <thead><tr><th>Endpoint</th><th>Requests</th><th>Blocked %</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:#e879f9">/api/login</td><td class="mono">12.4M</td><td><span class="tag red">84%</span></td></tr>
+              <tr><td class="mono" style="color:#e879f9">/api/data</td><td class="mono">8.1M</td><td><span class="tag yellow">42%</span></td></tr>
+              <tr><td class="mono" style="color:#e879f9">/</td><td class="mono">6.8M</td><td><span class="tag green">4%</span></td></tr>
+              <tr><td class="mono" style="color:#e879f9">/api/search</td><td class="mono">4.2M</td><td><span class="tag yellow">28%</span></td></tr>
+              <tr><td class="mono" style="color:#e879f9">/static/</td><td class="mono">2.9M</td><td><span class="tag green">1%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-analytics -->
+
+  <!-- ===== IP LOGS PAGE ===== -->
+  <div class="page" id="page-logs">
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <!-- Controls bar -->
+      <div class="glass mit-card anim-in" style="--delay:0s; padding:14px 20px">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <input class="search-input" id="log-search" placeholder="🔍  Search IP, country, attack type..." type="text" style="width:320px">
+          <select id="log-filter" style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,121,249,0.15);border-radius:8px;padding:7px 14px;color:#b8a5d0;font-size:13px;outline:none;font-family:inherit">
+            <option value="all">All Statuses</option>
+            <option value="blocked">Blocked</option>
+            <option value="challenge">Challenge</option>
+            <option value="whitelist">Whitelist</option>
+          </select>
+          <button class="btn-outline" onclick="exportLogs()">⬇ Export CSV</button>
+          <span style="margin-left:auto;font-size:12px;color:#7c6899" id="log-count">Showing 10 entries</span>
+        </div>
+      </div>
+
+      <!-- Full Log Table -->
+      <div class="glass log-card anim-in" style="--delay:.1s">
+        <div class="card-header">
+          <span class="card-title">Complete IP Event Log</span>
+          <span class="status-tag green">● LIVE UPDATES</span>
+        </div>
+        <div class="table-wrap">
+          <table id="full-ip-table">
+            <thead>
+              <tr><th>IP Address</th><th>ASN</th><th>Country</th><th>Attack Type</th><th>RPS</th><th>First Seen</th><th>Last Seen</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="full-log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-logs -->
+
+  <!-- ===== MITIGATION PAGE ===== -->
+  <div class="page" id="page-mitigation">
+    <div class="mit-grid">
+
+      <!-- Protection Mode -->
+      <div class="glass mit-card anim-in" style="--delay:0s; grid-column: 1/-1">
+        <div class="card-header"><span class="card-title">Protection Mode</span></div>
+        <div class="mode-grid">
+          <div class="mode-opt active" id="mode-auto" onclick="setMode('auto')">
+            <div class="mode-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="mode-name">Auto</div>
+            <div class="mode-desc">AI-powered adaptive filtering</div>
+          </div>
+          <div class="mode-opt" id="mode-manual" onclick="setMode('manual')">
+            <div class="mode-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <div class="mode-name">Manual</div>
+            <div class="mode-desc">Custom rule-based filtering</div>
+          </div>
+          <div class="mode-opt" id="mode-emergency" onclick="setMode('emergency')">
+            <div class="mode-icon red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </div>
+            <div class="mode-name">Emergency</div>
+            <div class="mode-desc">Block all suspicious traffic</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rate Limiting -->
+      <div class="glass mit-card anim-in" style="--delay:.1s">
+        <div class="card-header"><span class="card-title">Rate Limiting</span></div>
+        <div class="slider-group">
+          <label>Max RPS per IP <span class="mono cyan" id="rps-val">1,000</span></label>
+          <input type="range" min="100" max="10000" value="1000" id="rps-slider" oninput="document.getElementById('rps-val').textContent=Number(this.value).toLocaleString()">
+        </div>
+        <div class="slider-group">
+          <label>Burst Allowance <span class="mono cyan" id="burst-val">5,000</span></label>
+          <input type="range" min="500" max="50000" value="5000" id="burst-slider" oninput="document.getElementById('burst-val').textContent=Number(this.value).toLocaleString()">
+        </div>
+        <div class="slider-group">
+          <label>Connection Timeout <span class="mono cyan" id="timeout-val">30s</span></label>
+          <input type="range" min="5" max="120" value="30" id="timeout-slider" oninput="document.getElementById('timeout-val').textContent=this.value+'s'">
+        </div>
+      </div>
+
+      <!-- Challenge Settings -->
+      <div class="glass mit-card anim-in" style="--delay:.2s">
+        <div class="card-header"><span class="card-title">Challenge Mode</span></div>
+        <div class="toggle-row">
+          <span>JS Browser Challenge</span>
+          <label class="toggle"><input type="checkbox" checked><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>CAPTCHA on Suspicious IPs</span>
+          <label class="toggle"><input type="checkbox"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Proof-of-Work Challenge</span>
+          <label class="toggle"><input type="checkbox"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>TLS Fingerprinting</span>
+          <label class="toggle"><input type="checkbox" checked><span class="track"></span></label>
+        </div>
+      </div>
+
+      <!-- Geo Blocking -->
+      <div class="glass mit-card anim-in" style="--delay:.3s; grid-column: 1/-1">
+        <div class="card-header"><span class="card-title">Geographic Blocking</span><button class="btn-outline" onclick="addGeoRule()">+ Add Region</button></div>
+        <div class="geo-table-wrap">
+          <table>
+            <thead><tr><th>Region / Country</th><th>Action</th><th>Hits (24h)</th><th>Status</th><th></th></tr></thead>
+            <tbody id="geo-tbody">
+              <tr><td>🇷🇺 Russia</td><td><span class="tag red">BLOCK</span></td><td class="mono">248,921</td><td><span class="dot green"></span> Active</td><td><button class="btn-sm">Remove</button></td></tr>
+              <tr><td>🇨🇳 China</td><td><span class="tag red">BLOCK</span></td><td class="mono">1,042,884</td><td><span class="dot green"></span> Active</td><td><button class="btn-sm">Remove</button></td></tr>
+              <tr><td>🇧🇷 Brazil</td><td><span class="tag yellow">CHALLENGE</span></td><td class="mono">84,210</td><td><span class="dot green"></span> Active</td><td><button class="btn-sm">Remove</button></td></tr>
+              <tr><td>🇮🇷 Iran</td><td><span class="tag red">BLOCK</span></td><td class="mono">192,005</td><td><span class="dot green"></span> Active</td><td><button class="btn-sm">Remove</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
